@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PlayZone | Sign Up</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        position: relative;
+        background: #07120a;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: -100px;
+        background:
+          radial-gradient(
+            circle at 20% 30%,
+            rgba(0, 216, 74, 0.25),
+            transparent 30%
+          ),
+          radial-gradient(
+            circle at 80% 20%,
+            rgba(0, 255, 150, 0.18),
+            transparent 35%
+          ),
+          radial-gradient(
+            circle at 70% 80%,
+            rgba(0, 216, 74, 0.2),
+            transparent 30%
+          ),
+          radial-gradient(
+            circle at 10% 80%,
+            rgba(0, 150, 255, 0.12),
+            transparent 35%
+          );
+        filter: blur(70px);
+        animation: moveBackground 18s ease-in-out infinite alternate;
+        z-index: -2;
+      }
+
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+          url("images/stadium.jpg") center/cover no-repeat;
+        z-index: -3;
+      }
+
+      @keyframes move1 {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        50% {
+          transform: translate(80px, 70px);
+        }
+      }
+
+      @keyframes move2 {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        50% {
+          transform: translate(-80px, -60px);
+        }
+      }
+
+      .form {
+        width: 430px;
+        background: rgba(18, 18, 18, 0.95);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 25px;
+        backdrop-filter: blur(20px);
+        padding: 40px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+        position: relative;
+        z-index: 2;
+      }
+
+      .logo {
+        display: flex;
+        justify-self: center;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .logo svg {
+        width: 22px;
+        height: 22px;
+        color: #00d84a;
+      }
+
+      .logo-text {
+        display: flex;
+        gap: 6px;
+      }
+
+      .logo-text h2 {
+        font-size: 25px;
+        font-weight: 800;
+      }
+
+      .logo-text h2:first-child {
+        color: white;
+      }
+
+      .logo-text h2:last-child {
+        color: #00d84a;
+      }
+
+      .message {
+        color: #9c9c9c;
+        text-align: center;
+        margin: 10px 0 30px;
+        font-size: 15px;
+      }
+
+      .flex {
+        display: flex;
+        gap: 15px;
+      }
+
+      .inputBox {
+        position: relative;
+        width: 100%;
+        margin-bottom: 20px;
+      }
+
+      .inputBox input {
+        width: 100%;
+        height: 58px;
+        background: #111;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px;
+        padding: 18px;
+        color: #fff;
+        font-size: 15px;
+        outline: none;
+        transition: 0.3s;
+      }
+
+      .inputBox input:focus {
+        border-color: #00ff88;
+        box-shadow: 0 0 15px rgba(0, 255, 120, 0.25);
+      }
+
+      .inputBox span {
+        position: absolute;
+        left: 18px;
+        top: 18px;
+        color: #777;
+        pointer-events: none;
+        transition: 0.3s;
+        background: #111;
+        padding: 0 5px;
+      }
+
+      .inputBox input:focus + span,
+      .inputBox input:valid + span {
+        top: -9px;
+        font-size: 12px;
+        color: #00ff88;
+      }
+
+      .submit {
+        width: 100%;
+        height: 56px;
+        border: none;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #00ff88, #00c853);
+        color: #000;
+        font-size: 17px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s;
+        margin-top: 10px;
+      }
+
+      .submit:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 0 25px rgba(0, 255, 120, 0.45);
+      }
+
+      .signin {
+        text-align: center;
+        color: #9d9d9d;
+        margin-top: 25px;
+        font-size: 14px;
+      }
+
+      .signin a {
+        color: #00ff88;
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .signin a:hover {
+        text-decoration: underline;
+      }
+
+      @media (max-width: 500px) {
+        .form {
+          width: 92%;
+          padding: 30px 22px;
+        }
+
+        .flex {
+          flex-direction: column;
+          gap: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <form class="form">
+      <div class="logo">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"
+          ></path>
+        </svg>
+
+        <div class="logo-text">
+          <h2>PLAY</h2>
+          <h2>ZONE</h2>
+        </div>
+      </div>
+
+      <p class="message">
+        Create your PlayZone account and start booking football stadiums.
+      </p>
+
+      <div class="flex">
+        <div class="inputBox">
+          <input type="text" required />
+          <span>First Name</span>
+        </div>
+
+        <div class="inputBox">
+          <input type="text" required />
+          <span>Last Name</span>
+        </div>
+      </div>
+
+      <div class="inputBox">
+        <input type="email" required />
+        <span>Email Address</span>
+      </div>
+
+      <div class="inputBox">
+        <input id="password" type="password" required /> <span>Password</span>
+      </div>
+
+      <div class="inputBox">
+        <input id="confirmPassword" type="password" required />
+        <span>Confirm Password</span>
+      </div>
+
+      <button type="submit" class="submit">Create Account</button>
+      <p class="signin">
+        Already have an account?
+        <a href="login.html">login In</a>
+      </p>
+    </form>
+    <script></script>
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-app.js";
+
+      import {
+        getAuth,
+        createUserWithEmailAndPassword,
+      } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js";
+
+      import {
+        getFirestore,
+        doc,
+        setDoc,
+        serverTimestamp,
+      } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyA2SeBPOdkywdjZzpuUG2P7M8fl1D5rFx0",
+        authDomain: "play-zone-6ab4d.firebaseapp.com",
+        projectId: "play-zone-6ab4d",
+        storageBucket: "play-zone-6ab4d.firebasestorage.app",
+        messagingSenderId: "1022071915817",
+        appId: "1:1022071915817:web:978fe91ec7b33f2f4ae338",
+        measurementId: "G-5DJDZBLYT7",
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+
+      const form = document.querySelector(".form");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const inputs = document.querySelectorAll(".inputBox input");
+
+        const firstName = inputs[0].value.trim();
+        const lastName = inputs[1].value.trim();
+        const email = inputs[2].value.trim();
+        const password = inputs[3].value;
+        const confirmPassword = inputs[4].value;
+
+        // التحقق من الحقول
+        if (
+          !firstName ||
+          !lastName ||
+          !email ||
+          !password ||
+          !confirmPassword
+        ) {
+          alert("Please fill in all fields.");
+          return;
+        }
+
+        if (password.length < 6) {
+          alert("Password must be at least 6 characters.");
+          return;
+        }
+
+        if (password !== confirmPassword) {
+          alert("Passwords do not match.");
+          return;
+        }
+
+        try {
+          // إنشاء الحساب
+          const userCredential = await createUserWithEmailAndPassword(
+            auth,
+            email,
+            password,
+          );
+
+          // حفظ بيانات المستخدم
+          await setDoc(doc(db, "users", userCredential.user.uid), {
+            uid: userCredential.user.uid,
+            firstName,
+            lastName,
+            email,
+            createdAt: serverTimestamp(),
+          });
+
+          alert("Account created successfully!");
+
+          // الانتقال لصفحة تسجيل الدخول
+          window.location.href = "index.html";
+        } catch (error) {
+          switch (error.code) {
+            case "auth/email-already-in-use":
+              alert("This email is already registered.");
+              break;
+
+            case "auth/invalid-email":
+              alert("Invalid email address.");
+              break;
+
+            case "auth/weak-password":
+              alert("Password is too weak.");
+              break;
+
+            case "auth/network-request-failed":
+              alert("No internet connection.");
+              break;
+
+            default:
+              alert(error.message);
+          }
+
+          console.error(error);
+        }
+      });
+    </script>
+  </body>
+</html>

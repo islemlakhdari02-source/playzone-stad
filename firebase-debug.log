@@ -1,0 +1,104 @@
+[debug] [2026-07-23T15:54:59.024Z] ----------------------------------------------------------------------
+[debug] [2026-07-23T15:54:59.037Z] Command:       /usr/bin/node /usr/local/bin/firebase deploy
+[debug] [2026-07-23T15:54:59.037Z] CLI Version:   15.24.0
+[debug] [2026-07-23T15:54:59.037Z] Platform:      linux
+[debug] [2026-07-23T15:54:59.037Z] Node Version:  v24.18.0
+[debug] [2026-07-23T15:54:59.037Z] Detected Agent: unknown
+[debug] [2026-07-23T15:54:59.038Z] Time:          Thu Jul 23 2026 16:54:59 GMT+0100 (Central European Standard Time)
+[debug] [2026-07-23T15:54:59.038Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-07-23T15:55:00.071Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-07-23T15:55:00.071Z] > authorizing via signed-in user (islemlakhdari02@gmail.com)
+[debug] [2026-07-23T15:55:00.071Z] [iam] checking project play-zone-6ab4d for permissions ["firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2026-07-23T15:55:00.098Z] Checked if tokens are valid: true, expires at: 1784823112889
+[debug] [2026-07-23T15:55:00.098Z] Checked if tokens are valid: true, expires at: 1784823112889
+[debug] [2026-07-23T15:55:00.099Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/play-zone-6ab4d:testIamPermissions [none]
+[debug] [2026-07-23T15:55:00.099Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/play-zone-6ab4d:testIamPermissions  x-goog-user-project=play-zone-6ab4d
+[debug] [2026-07-23T15:55:00.099Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/play-zone-6ab4d:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-07-23T15:55:00.519Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/play-zone-6ab4d:testIamPermissions 200
+[debug] [2026-07-23T15:55:00.519Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/play-zone-6ab4d:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-07-23T15:55:00.520Z] Checked if tokens are valid: true, expires at: 1784823112889
+[debug] [2026-07-23T15:55:00.520Z] Checked if tokens are valid: true, expires at: 1784823112889
+[debug] [2026-07-23T15:55:00.521Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/play-zone-6ab4d [none]
+[debug] [2026-07-23T15:55:01.013Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/play-zone-6ab4d 200
+[debug] [2026-07-23T15:55:01.013Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/play-zone-6ab4d {"projectId":"play-zone-6ab4d","projectNumber":"1022071915817","displayName":"PLAY ZONE","name":"projects/play-zone-6ab4d","resources":{"hostingSite":"play-zone-6ab4d","realtimeDatabaseInstance":"play-zone-6ab4d-default-rtdb"},"state":"ACTIVE","labels":{"firebase":"enabled"},"etag":"1_160eeda2-e8e4-4aac-8141-4a7e4aad5118"}
+[info] 
+[info] === Deploying to 'play-zone-6ab4d'...
+[info] 
+[info] i  deploying hosting 
+[debug] [2026-07-23T15:55:01.030Z] Checked if tokens are valid: true, expires at: 1784823112889
+[debug] [2026-07-23T15:55:01.031Z] Checked if tokens are valid: true, expires at: 1784823112889
+[debug] [2026-07-23T15:55:01.031Z] >>> [apiv2][query] GET https://firebasehosting.googleapis.com/v1beta1/projects/play-zone-6ab4d/sites/play-zone-6ab4d [none]
+[debug] [2026-07-23T15:55:02.314Z] <<< [apiv2][status] GET https://firebasehosting.googleapis.com/v1beta1/projects/play-zone-6ab4d/sites/play-zone-6ab4d 200
+[debug] [2026-07-23T15:55:02.314Z] <<< [apiv2][body] GET https://firebasehosting.googleapis.com/v1beta1/projects/play-zone-6ab4d/sites/play-zone-6ab4d {"name":"projects/play-zone-6ab4d/sites/play-zone-6ab4d","defaultUrl":"https://play-zone-6ab4d.web.app","appId":"1:1022071915817:web:529c499ace7bbba74ae338","type":"DEFAULT_SITE"}
+[debug] [2026-07-23T15:55:02.317Z] Checked if tokens are valid: true, expires at: 1784823112889
+[debug] [2026-07-23T15:55:02.317Z] Checked if tokens are valid: true, expires at: 1784823112889
+[debug] [2026-07-23T15:55:02.318Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/play-zone-6ab4d/versions [none]
+[debug] [2026-07-23T15:55:02.319Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/play-zone-6ab4d/versions {"status":"CREATED","labels":{"deployment-tool":"cli-firebase"}}
+[debug] [2026-07-23T15:55:05.530Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/play-zone-6ab4d/versions 200
+[debug] [2026-07-23T15:55:05.530Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/play-zone-6ab4d/versions {"name":"projects/1022071915817/sites/play-zone-6ab4d/versions/0663f56ee950e37b","status":"CREATED","config":{},"labels":{"deployment-tool":"cli-firebase"}}
+[info] i  hosting[play-zone-6ab4d]: beginning deploy... 
+[info] i  hosting[play-zone-6ab4d]: found 2 files in public 
+[debug] [2026-07-23T15:55:05.597Z] [hosting] uploading with 200 concurrency
+[debug] [2026-07-23T15:55:05.607Z] Checked if tokens are valid: true, expires at: 1784823112889
+[debug] [2026-07-23T15:55:05.607Z] Checked if tokens are valid: true, expires at: 1784823112889
+[debug] [2026-07-23T15:55:05.609Z] [hosting] hash cache [cHVibGlj] stored for 2 files
+[debug] [2026-07-23T15:55:05.610Z] [hosting][hash queue][FINAL] {"max":1,"min":0,"avg":0,"active":0,"complete":2,"success":2,"errored":0,"retried":0,"total":2,"elapsed":5}
+[debug] [2026-07-23T15:55:05.611Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/1022071915817/sites/play-zone-6ab4d/versions/0663f56ee950e37b:populateFiles [none]
+[debug] [2026-07-23T15:55:05.611Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/1022071915817/sites/play-zone-6ab4d/versions/0663f56ee950e37b:populateFiles {"files":{"/index.html":"746978f6f1f243b2ba33dd78c988fe9e50d79d231de371a899c31249c2cc08f5","/404.html":"b7bab6b83fa074653ff28c8d2a64135d3434575f70a12ab3d3ba8080461b9537"}}
+[debug] [2026-07-23T15:55:06.822Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/1022071915817/sites/play-zone-6ab4d/versions/0663f56ee950e37b:populateFiles 200
+[debug] [2026-07-23T15:55:06.822Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/1022071915817/sites/play-zone-6ab4d/versions/0663f56ee950e37b:populateFiles {"uploadUrl":"https://upload-firebasehosting.googleapis.com/upload/sites/play-zone-6ab4d/versions/0663f56ee950e37b/files"}
+[debug] [2026-07-23T15:55:06.823Z] [hosting][populate queue][FINAL] {"max":1215,"min":1215,"avg":1215,"active":0,"complete":1,"success":1,"errored":0,"retried":0,"total":1,"elapsed":1216}
+[debug] [2026-07-23T15:55:06.824Z] [hosting] uploads queued: 0
+[debug] [2026-07-23T15:55:06.824Z] [hosting][upload queue][FINAL] {"max":0,"min":9999999999,"avg":0,"active":0,"complete":0,"success":0,"errored":0,"retried":0,"total":0,"elapsed":1784822106824}
+[info] ✔  hosting[play-zone-6ab4d]: file upload complete 
+[debug] [2026-07-23T15:55:06.827Z] [hosting] deploy completed after 1284ms
+[debug] [2026-07-23T15:55:06.828Z] [
+  {
+    "config": {
+      "public": "public",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "rewrites": [
+        {
+          "source": "**",
+          "destination": "/index.html"
+        }
+      ],
+      "site": "play-zone-6ab4d"
+    },
+    "version": "projects/1022071915817/sites/play-zone-6ab4d/versions/0663f56ee950e37b"
+  }
+]
+[info] i  hosting[play-zone-6ab4d]: finalizing version... 
+[debug] [2026-07-23T15:55:06.833Z] Checked if tokens are valid: true, expires at: 1784823112889
+[debug] [2026-07-23T15:55:06.833Z] Checked if tokens are valid: true, expires at: 1784823112889
+[debug] [2026-07-23T15:55:06.835Z] >>> [apiv2][query] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/play-zone-6ab4d/versions/0663f56ee950e37b updateMask=status%2Cconfig
+[debug] [2026-07-23T15:55:06.836Z] >>> [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/play-zone-6ab4d/versions/0663f56ee950e37b {"status":"FINALIZED","config":{"rewrites":[{"glob":"**","path":"/index.html"}]}}
+[debug] [2026-07-23T15:55:08.143Z] <<< [apiv2][status] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/play-zone-6ab4d/versions/0663f56ee950e37b 200
+[debug] [2026-07-23T15:55:08.144Z] <<< [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/play-zone-6ab4d/versions/0663f56ee950e37b {"name":"projects/1022071915817/sites/play-zone-6ab4d/versions/0663f56ee950e37b","status":"FINALIZED","config":{"rewrites":[{"glob":"**","path":"/index.html"}]},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-07-23T15:55:02.754252Z","createUser":{"email":"islemlakhdari02@gmail.com"},"finalizeTime":"2026-07-23T15:55:07.933736Z","finalizeUser":{"email":"islemlakhdari02@gmail.com"}}
+[debug] [2026-07-23T15:55:08.144Z] [hosting] finalized version for play-zone-6ab4d:[object Object]
+[info] ✔  hosting[play-zone-6ab4d]: version finalized 
+[info] i  hosting[play-zone-6ab4d]: releasing new version... 
+[debug] [2026-07-23T15:55:08.144Z] Checked if tokens are valid: true, expires at: 1784823112889
+[debug] [2026-07-23T15:55:08.145Z] Checked if tokens are valid: true, expires at: 1784823112889
+[debug] [2026-07-23T15:55:08.145Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/play-zone-6ab4d/channels/live/releases versionName=projects%2F1022071915817%2Fsites%2Fplay-zone-6ab4d%2Fversions%2F0663f56ee950e37b
+[debug] [2026-07-23T15:55:08.145Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/play-zone-6ab4d/channels/live/releases {}
+[debug] [2026-07-23T15:55:09.567Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/play-zone-6ab4d/channels/live/releases 200
+[debug] [2026-07-23T15:55:09.567Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/play-zone-6ab4d/channels/live/releases {"name":"projects/1022071915817/sites/play-zone-6ab4d/channels/live/releases/1784822108412000","version":{"name":"projects/1022071915817/sites/play-zone-6ab4d/versions/0663f56ee950e37b","status":"FINALIZED","config":{"rewrites":[{"glob":"**","path":"/index.html"}]},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-07-23T15:55:02.754252Z","createUser":{"email":"islemlakhdari02@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocKeJVuBR4EYuei4UAi8gp__VBZQJ8Ufut2Mta2kBEbLQVcl1A=mo"},"finalizeTime":"2026-07-23T15:55:07.933736Z","finalizeUser":{"email":"islemlakhdari02@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocKeJVuBR4EYuei4UAi8gp__VBZQJ8Ufut2Mta2kBEbLQVcl1A=mo"}},"type":"DEPLOY","releaseTime":"2026-07-23T15:55:08.412Z","releaseUser":{"email":"islemlakhdari02@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocKeJVuBR4EYuei4UAi8gp__VBZQJ8Ufut2Mta2kBEbLQVcl1A=mo"}}
+[debug] [2026-07-23T15:55:09.567Z] [hosting] release: {"name":"projects/1022071915817/sites/play-zone-6ab4d/channels/live/releases/1784822108412000","version":{"name":"projects/1022071915817/sites/play-zone-6ab4d/versions/0663f56ee950e37b","status":"FINALIZED","config":{"rewrites":[{"glob":"**","path":"/index.html"}]},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-07-23T15:55:02.754252Z","createUser":{"email":"islemlakhdari02@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocKeJVuBR4EYuei4UAi8gp__VBZQJ8Ufut2Mta2kBEbLQVcl1A=mo"},"finalizeTime":"2026-07-23T15:55:07.933736Z","finalizeUser":{"email":"islemlakhdari02@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocKeJVuBR4EYuei4UAi8gp__VBZQJ8Ufut2Mta2kBEbLQVcl1A=mo"}},"type":"DEPLOY","releaseTime":"2026-07-23T15:55:08.412Z","releaseUser":{"email":"islemlakhdari02@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocKeJVuBR4EYuei4UAi8gp__VBZQJ8Ufut2Mta2kBEbLQVcl1A=mo"}}
+[info] ✔  hosting[play-zone-6ab4d]: release complete 
+[info] 
+[info] ✔  Deploy complete! 
+[info] 
+[info] Project Console: https://console.firebase.google.com/project/play-zone-6ab4d/overview
+[info] Hosting URL: https://play-zone-6ab4d.web.app
+[debug] [2026-07-23T15:55:14.802Z] Error: Timed out.
+    at Timeout._onTimeout (/usr/local/lib/node_modules/firebase-tools/lib/utils.js:296:49)
+    at listOnTimeout (node:internal/timers:605:17)
+    at process.processTimers (node:internal/timers:541:7)
+[error] 
+[error] Error: An unexpected error has occurred.

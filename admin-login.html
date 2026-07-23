@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>PlayZone | Admin Login</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Poppins, sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #07120a;
+        overflow: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: -100px;
+        background:
+          radial-gradient(
+            circle at 20% 30%,
+            rgba(0, 216, 74, 0.25),
+            transparent 30%
+          ),
+          radial-gradient(
+            circle at 80% 20%,
+            rgba(0, 255, 150, 0.18),
+            transparent 35%
+          ),
+          radial-gradient(
+            circle at 70% 80%,
+            rgba(0, 216, 74, 0.2),
+            transparent 30%
+          );
+        filter: blur(70px);
+      }
+
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)),
+          url("images/stadium.jpg") center/cover;
+        z-index: -1;
+      }
+
+      .form {
+        width: 420px;
+        padding: 35px;
+        background: rgba(18, 18, 18, 0.95);
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(20px);
+        color: #fff;
+      }
+
+      .logo {
+        text-align: center;
+        margin-bottom: 25px;
+      }
+
+      .logo h1 {
+        color: #fff;
+        font-size: 32px;
+      }
+
+      .logo span {
+        color: #00d84a;
+      }
+
+      .logo p {
+        color: #888;
+        margin-top: 8px;
+      }
+
+      .inputBox {
+        margin-bottom: 20px;
+      }
+
+      .inputBox label {
+        display: block;
+        margin-bottom: 8px;
+        color: #ddd;
+      }
+
+      .inputBox input {
+        width: 100%;
+        height: 52px;
+        border: none;
+        outline: none;
+        border-radius: 12px;
+        padding: 15px;
+        background: #111;
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .inputBox input:focus {
+        border-color: #00d84a;
+      }
+
+      .show {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #ddd;
+        margin-bottom: 20px;
+      }
+
+      button {
+        width: 100%;
+        height: 55px;
+        border: none;
+        border-radius: 12px;
+        background: #00d84a;
+        color: black;
+        font-size: 17px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0 20px rgba(0, 216, 74, 0.4);
+      }
+
+      .back {
+        display: block;
+        text-align: center;
+        margin-top: 20px;
+        color: #00d84a;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <form class="form">
+      <div class="logo">
+        <h1>PLAY<span>ZONE</span></h1>
+        <p>Administrator Login</p>
+      </div>
+
+      <div class="inputBox">
+        <label>Email</label>
+        <input type="email" id="email" required />
+      </div>
+
+      <div class="inputBox">
+        <label>Password</label>
+        <input type="password" id="password" required />
+      </div>
+
+      <div class="show">
+        <input type="checkbox" id="showPassword" />
+        <label for="showPassword">Show Password</label>
+      </div>
+
+      <button type="submit">Login</button>
+
+      <a href="index.html" class="back"> ← Back to Website </a>
+    </form>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-app.js";
+
+      import {
+        getAuth,
+        signInWithEmailAndPassword,
+        signOut,
+      } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js";
+
+      import {
+        getFirestore,
+        doc,
+        getDoc,
+      } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyA2SeBPOdkywdjZzpuUG2P7M8fl1D5rFx0",
+        authDomain: "play-zone-6ab4d.firebaseapp.com",
+        projectId: "play-zone-6ab4d",
+        storageBucket: "play-zone-6ab4d.firebasestorage.app",
+        messagingSenderId: "1022071915817",
+        appId: "1:1022071915817:web:978fe91ec7b33f2f4ae338",
+        measurementId: "G-5DJDZBLYT7",
+      };
+
+      const app = initializeApp(firebaseConfig);
+
+      const auth = getAuth(app);
+
+      const db = getFirestore(app);
+
+      document
+        .getElementById("showPassword")
+        .addEventListener("change", function () {
+          document.getElementById("password").type = this.checked
+            ? "text"
+            : "password";
+        });
+
+      document.querySelector(".form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const email = document.getElementById("email").value.trim();
+
+        const password = document.getElementById("password").value;
+
+        try {
+          const userCredential = await signInWithEmailAndPassword(
+            auth,
+            email,
+            password,
+          );
+
+          const uid = userCredential.user.uid;
+
+          const adminRef = doc(db, "admins", uid);
+
+          const adminSnap = await getDoc(adminRef);
+
+          if (adminSnap.exists()) {
+            window.location.href = "admin.html";
+          } else {
+            alert("Access denied. You are not an administrator.");
+
+            await signOut(auth);
+          }
+        } catch (error) {
+          switch (error.code) {
+            case "auth/user-not-found":
+              alert("User not found.");
+              break;
+
+            case "auth/wrong-password":
+              alert("Wrong password.");
+              break;
+
+            case "auth/invalid-email":
+              alert("Invalid email.");
+              break;
+
+            case "auth/invalid-credential":
+              alert("Incorrect email or password.");
+              break;
+
+            default:
+              alert(error.message);
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
